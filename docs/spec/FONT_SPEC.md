@@ -23,6 +23,11 @@ The font used here is based on [小赖字体/Xiaolai Font](https://github.com/lx
 And remove Hangul characters(a960 #ꥠ ~ d7fb #ퟻ) from this font to reduce glyphs.
 [SetoFontSP](https://ja.osdn.net/projects/setofont/releases/p14368) is used for the pinyin part of this font.
 
+#### sans
+
+The base is `res/fonts/sans/SarasaGothicSC-Regular.ttf`, [Sarasa Gothic](https://github.com/be5invis/Sarasa-Gothic) SC 1.0.44 cut down to the characters the other two base fonts cover.
+The Latin of Sarasa Gothic SC is proportional, so the pinyin part comes from the fixed-width Sarasa Mono SC of the same release (`res/fonts/sans/latin-alphabet-of-SarasaMonoSC-Regular.ttf`). [res/fonts/sans/README.md](/res/fonts/sans/README.md) tells how both files were made.
+
 ## Technical Notes
 
 ### How to set the canvas size of the pinyin display area
@@ -31,14 +36,14 @@ And remove Hangul characters(a960 #ꥠ ~ d7fb #ퟻ) from this font to reduce gly
 
 The values are set per style in `STYLES` in [src/mengshen/config/styles.py](../../src/mengshen/config/styles.py):
 
-| Value | serif | handwritten | Meaning |
-| --- | ---: | ---: | --- |
-| `pinyin_canvas.width` | 850 | 800 | Width of the pinyin area |
-| `pinyin_canvas.height` | 283.3 | 300 | Height of the pinyin area |
-| `pinyin_canvas.base_line` | 935 | 895 | Height of the pinyin letters' baseline above the font's baseline (y = 0) of the Chinese character |
-| `pinyin_canvas.tracking` | 22.145 | 5 | Spacing between the pinyin letters |
-| `hanzi_canvas.width` | 1000 | 1000 | Expected width of the Chinese character canvas |
-| `hanzi_canvas.height` | 1000 | 1000 | Expected height of the Chinese character canvas |
+| Value | serif | handwritten | sans | Meaning |
+| --- | ---: | ---: | ---: | --- |
+| `pinyin_canvas.width` | 850 | 800 | 850 | Width of the pinyin area |
+| `pinyin_canvas.height` | 283.3 | 300 | 283.3 | Height of the pinyin area |
+| `pinyin_canvas.base_line` | 935 | 895 | 935 | Height of the pinyin letters' baseline above the font's baseline (y = 0) of the Chinese character |
+| `pinyin_canvas.tracking` | 22.145 | 5 | 22.145 | Spacing between the pinyin letters |
+| `hanzi_canvas.width` | 1000 | 1000 | 1000 | Expected width of the Chinese character canvas |
+| `hanzi_canvas.height` | 1000 | 1000 | 1000 | Expected height of the Chinese character canvas |
 
 The values are in units of the 1000 × 1000 expected canvas. The builder scales them by the advance width and height of the base font's 一 divided by 1000 (`generate_pronunciation_glyphs` in [src/mengshen/generation/pinyin_glyphs.py](../../src/mengshen/generation/pinyin_glyphs.py)).
 
@@ -154,7 +159,7 @@ The table that the generator hands to otfccbuild has this shape (`lookupOrder` l
 - A font holds at most 65,535 glyphs (`maxp.numGlyphs` is a uint16). The builder stops with an error when the glyf table has more (`FontConstants.MAX_GLYPHS` in `font_config.py`)
 - The glyf table is large, so the template step writes it to its own JSON file
 - Duplicately defined Chinese characters share one pinyin glyph when the base font's cmap points them at the same glyph. In serif, 兀 U+FA0C and 嗀 U+FA0D share the glyphs of U+5140 and U+55C0. In handwritten each has its own glyph and gets its own pinyin. ⺎ U+2E8E is not in the reading table; in serif's cmap it points at the same glyph as U+5140
-- The pinyin letters must come from a fixed-width Latin font
+- The pinyin letters must come from a fixed-width Latin font, and each letter must be a plain outline: the builder places every letter at one width and copies it without its components. `tests/unit/config/test_styles.py` checks both for the built-in styles
 - The json of the standard python library becomes bloated and slow when converted to dict, so use [orjson](https://github.com/ijl/orjson)
     Refer to [Choosing a faster JSON library for Python](https://pythonspeed.com/articles/faster-json-library/),
     [PythonのJSONパーサのメモリ使用量と処理時間を比較してみる](https://postd.cc/memory-use-and-speed-of-json-parsers/)

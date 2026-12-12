@@ -162,7 +162,7 @@ class TestRealBundles:
         [
             # mplus: every a-family glyph is double-story -> ɑ (+ tone mark)
             ("serif", {"a", "ā", "á", "ǎ", "à"}),
-            # Sarasa (Inter Latin): same, its own ɑ takes the tone marks
+            # Sarasa Mono SC: same, its own ɑ takes the tone marks
             ("sans", {"a", "ā", "á", "ǎ", "à"}),
             # Seto: only ǎ is single-story; a ā á à are rebuilt on its body
             ("handwritten", {"a", "ā", "á", "à"}),

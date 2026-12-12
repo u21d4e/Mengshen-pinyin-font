@@ -1,9 +1,11 @@
 """The built-in styles: every file and setting a style needs, in one table."""
 
 import pytest
+from fontTools.ttLib import TTFont
 
 from mengshen.config import FontType, NameID, style_named, style_of
 from mengshen.config.styles import STYLE_NAMES, STYLES
+from mengshen.scripts.retrieve_latin_alphabet import ALPHABET, REQUIRED_ALPHABET
 
 
 def test_the_built_in_styles_in_build_order():
@@ -33,7 +35,7 @@ def test_the_built_in_styles_in_build_order():
         (
             "sans",
             "SarasaGothicSC-Regular.ttf",
-            "SarasaGothicSC-Regular.ttf",
+            "latin-alphabet-of-SarasaMonoSC-Regular.ttf",
             "Mengshen-Sans.ttf",
         ),
     ],
@@ -85,3 +87,40 @@ def test_a_style_found_by_type_is_the_one_found_by_name(name):
     style = style_named(name)
 
     assert style_of(style.font_type) is style
+
+
+def letter_glyphs(name: str) -> tuple[TTFont, dict[str, str]]:
+    """The letter font of a style and the glyph of each pinyin letter it has."""
+    font = TTFont(style_named(name).alphabet_font)
+    cmap = font.getBestCmap() or {}
+    return font, {
+        letter: cmap[ord(letter)] for letter in ALPHABET if ord(letter) in cmap
+    }
+
+
+@pytest.mark.parametrize("name", STYLE_NAMES)
+def test_the_pinyin_letters_of_a_style_are_fixed_width(name):
+    """The pinyin is laid out with one width for every letter.
+
+    A style whose letters differ in width gets gaps after i and l and an m
+    that runs into the next letter (docs/spec/FONT_SPEC.md).
+    """
+    font, glyphs = letter_glyphs(name)
+    widths = {font["hmtx"][glyph][0] for glyph in glyphs.values()}
+
+    assert len(glyphs) >= len(REQUIRED_ALPHABET)
+    assert len(widths) == 1, sorted(widths)
+
+
+@pytest.mark.parametrize("name", STYLE_NAMES)
+def test_the_pinyin_letters_of_a_style_are_drawn_without_components(name):
+    """A letter made of components loses them in the built font.
+
+    The letter is copied into the base font by its outline; a component it
+    refers to (the stem of í, the mark of é) is not copied with it.
+    """
+    font, glyphs = letter_glyphs(name)
+
+    assert [
+        letter for letter, glyph in glyphs.items() if font["glyf"][glyph].isComposite()
+    ] == []

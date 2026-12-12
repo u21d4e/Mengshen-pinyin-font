@@ -48,6 +48,7 @@ outputs/webapp/
 # built font binaries
 outputs/Mengshen-Serif.ttf
 outputs/Mengshen-Handwritten.ttf
+outputs/Mengshen-Sans.ttf
 
 # Claude Code local state
 .claude/tmp/

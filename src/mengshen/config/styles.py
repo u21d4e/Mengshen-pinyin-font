@@ -85,9 +85,10 @@ STYLES: dict[FontType, Style] = {
     FontType.SANS: Style(
         font_type=FontType.SANS,
         label="Sarasa Gothic SC (黑体)",
-        # Sarasa Gothic SC carries the pinyin letters itself (its Latin is Inter)
         base_font=_FONTS / "sans" / "SarasaGothicSC-Regular.ttf",
-        alphabet_font=_FONTS / "sans" / "SarasaGothicSC-Regular.ttf",
+        # The Latin of Sarasa Gothic SC is proportional, so the pinyin letters
+        # come from the fixed-width Sarasa Mono SC of the same release
+        alphabet_font=_FONTS / "sans" / "latin-alphabet-of-SarasaMonoSC-Regular.ttf",
         output_file="Mengshen-Sans.ttf",
         metadata=FontMetadata(
             pinyin_canvas=PinyinCanvas(

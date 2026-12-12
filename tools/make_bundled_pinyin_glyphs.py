@@ -48,7 +48,7 @@ STYLE_RECIPES: dict[str, list[dict[str, Any]]] = {
         {"letter": "m̄"},  # m̄
         {"letter": "m̀"},  # m̀
     ],
-    # Sarasa Gothic SC (upem 1000): has ê ế ề ḿ ń ň ǹ, like mplus, so the
+    # Sarasa Mono SC (upem 1000): has ê ế ề ḿ ń ň ǹ, like mplus, so the
     # same starting point as serif: ê̄/ê̌ stack a reduced mark just
     # above the circumflex.
     "sans": [
@@ -94,7 +94,7 @@ STYLE_OVERRIDES: dict[str, list[dict[str, Any]]] = {
         {"letter": "ǎ", "base": "ɑ", "mark_source": "ǎ"},
         {"letter": "à", "base": "ɑ", "mark_source": "à"},
     ],
-    # Sarasa (Inter Latin): a/ā/á/ǎ/à are double-story; its own ɑ (U+0251)
+    # Sarasa Mono SC: a/ā/á/ǎ/à are double-story; its own ɑ (U+0251)
     # gets the unchanged tone marks of ā/á/ǎ/à, like serif.
     "sans": [
         {"letter": "a", "base": "ɑ"},

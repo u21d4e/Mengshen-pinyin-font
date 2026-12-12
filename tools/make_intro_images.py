@@ -6,7 +6,7 @@ Chrome, so the pinyin in the image is what the font itself produces.
 
     python tools/make_intro_images.py
 
-Build both fonts first. Chrome is found in the usual places; set CHROME to the
+Build the fonts first. Chrome is found in the usual places; set CHROME to the
 binary to use another one.
 """
 
@@ -141,6 +141,56 @@ PASTEL_BODY = """
 """
 
 
+NEON_CSS = """
+body{background:#06080f;color:#eef3ff;padding:40px 84px;
+background-image:radial-gradient(620px 420px at 100% 0,rgba(0,229,255,.22),
+transparent 70%),radial-gradient(560px 420px at 0 100%,rgba(255,46,151,.2),
+transparent 70%),linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+background-size:auto,auto,48px 48px,48px 48px}
+.ghost{position:absolute;right:-40px;top:-70px;font-size:560px;line-height:1.5;
+color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.07)}
+.tag{position:relative;font-size:22px;line-height:1.5;letter-spacing:.42em;
+color:#00e5ff}
+.tag:after{content:"";display:inline-block;width:150px;height:2px;
+margin-left:18px;vertical-align:middle;
+background:linear-gradient(90deg,#00e5ff,transparent)}
+h1{position:relative;font-size:132px;font-weight:400;line-height:1.5;
+margin-top:8px}
+h1 i{font-style:normal;background:linear-gradient(90deg,#00e5ff,#7c5cff 55%,
+#ff2e97);-webkit-background-clip:text;background-clip:text;color:transparent;
+filter:drop-shadow(0 0 22px rgba(0,229,255,.45))}
+.sub{position:relative;font-size:30px;line-height:1.5;color:#8d9bb8}
+.row{position:relative;display:flex;gap:24px;margin-top:44px}
+.row div{flex:1;background:rgba(255,255,255,.05);border-radius:14px;
+border:1px solid rgba(0,229,255,.45);padding:10px 0 20px;font-size:72px;
+line-height:1.72;text-align:center;
+box-shadow:0 0 28px rgba(0,229,255,.14),inset 0 0 22px rgba(124,92,255,.12)}
+.row em{color:#00e5ff;text-shadow:0 0 18px rgba(0,229,255,.7)}
+.sample{position:absolute;left:84px;bottom:126px;font-size:46px;line-height:1.7}
+.sample:after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;
+background:linear-gradient(90deg,#00e5ff,#7c5cff,#ff2e97)}
+.sample em{color:#ff2e97;text-shadow:0 0 18px rgba(255,46,151,.7)}
+.foot{position:absolute;left:84px;bottom:42px}
+.foot b{display:inline-block;font-weight:400;color:#c5d0e8;
+border:1px solid rgba(255,255,255,.28);border-radius:99px;
+padding:0 18px 2px;font-size:23px;line-height:1.75;margin-right:10px;
+background:rgba(255,255,255,.04)}
+"""
+
+NEON_BODY = """
+<div class="ghost zh">音</div>
+<p class=tag>MENGSHEN SANS</p>
+<h1 class=zh>萌神 <i>黑体</i></h1>
+<p class=sub>Pinyin on every character. Homographs read by context.</p>
+<div class=row><div class=zh>银<em>行</em></div><div class=zh>音<em>乐</em></div>
+<div class=zh><em>长</em>大</div></div>
+<p class="sample zh"><em>长</em>大以后，我想去<em>长</em>江。</p>
+<div class="foot zh"><b>通用规范汉字表 {tgscc}</b><b>Big5 {big5}</b>
+<b>常用漢字表 {joyo}</b><b>SIL OFL 1.1</b></div>
+"""
+
+
 @dataclass(frozen=True)
 class Page:
     """One image: the font it shows and the page that shows it."""
@@ -154,6 +204,7 @@ class Page:
 PAGES = (
     Page("explain_serif", "Mengshen-Serif.ttf", NOTEBOOK_CSS, NOTEBOOK_BODY),
     Page("explain_handwritten", "Mengshen-Handwritten.ttf", PASTEL_CSS, PASTEL_BODY),
+    Page("explain_sans", "Mengshen-Sans.ttf", NEON_CSS, NEON_BODY),
 )
 
 

@@ -15,6 +15,7 @@ English | [简体中文](./README_zh.md) | [日本語](./README_ja.md)
 
 ![explain_serif](./imgs/explain_serif.png)
 ![explain_handwritten](./imgs/explain_handwritten.png)
+![explain_sans](./imgs/explain_sans.png)
 
 ## Download and install
 
@@ -144,9 +145,11 @@ Thank you to the following people and repositories.
 
 - [@NightFurySL2001](https://github.com/NightFurySL2001)-san
 - [@lanyizi](https://github.com/lanyizi)-san
+- [@cyrus07424](https://github.com/cyrus07424)-san
 - [BPMF IVS](https://github.com/ButTaiwan/bpmfvs)
 - [kose-font](https://github.com/lxgw/kose-font)
 - [SetoFontSP](https://ja.osdn.net/projects/setofont/releases/p14368)
+- [Sarasa Gothic](https://github.com/be5invis/Sarasa-Gothic)
 - [Source-Han-TrueType](https://github.com/Pal3love/Source-Han-TrueType)
 - [M+ M Type-1](https://mplus-fonts.osdn.jp/about.html)
 

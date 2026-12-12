@@ -6,7 +6,7 @@ Chrome, so the pinyin in the image is what the font itself produces.
 
     python tools/make_intro_images.py
 
-Build both fonts first. Chrome is found in the usual places; set CHROME to the
+Build the fonts first. Chrome is found in the usual places; set CHROME to the
 binary to use another one.
 """
 
@@ -141,6 +141,37 @@ PASTEL_BODY = """
 """
 
 
+SIGN_CSS = """
+body{background:#14213d;color:#fff;padding:48px 80px}
+body:before{content:"";position:absolute;left:0;top:0;bottom:0;width:26px;
+background:#fca311}
+h1{font-size:118px;font-weight:400;line-height:1.5}
+h1 i{font-style:normal;color:#fca311}
+.sub{font-size:32px;line-height:1.5;color:#b9c4dc}
+.row{display:flex;gap:26px;margin-top:40px}
+.row div{flex:1;background:#fff;color:#14213d;border-radius:10px;
+padding:6px 0 14px;font-size:64px;line-height:1.72;text-align:center;
+border-bottom:10px solid #fca311}
+.row em,.sample em{color:#e85d04}
+.sample{position:absolute;left:80px;bottom:132px;font-size:46px;line-height:1.7}
+.sample em{color:#fca311}
+.foot{position:absolute;left:80px;bottom:44px}
+.foot b{display:inline-block;font-weight:400;border:2px solid #b9c4dc;
+border-radius:6px;padding:0 14px 2px;font-size:24px;line-height:1.75;
+margin-right:8px}
+"""
+
+SIGN_BODY = """
+<h1 class=zh>萌神 <i>黑体</i></h1>
+<p class=sub>A clean sans with pinyin on every character.</p>
+<div class=row><div class=zh>银<em>行</em></div><div class=zh>音<em>乐</em></div>
+<div class=zh><em>长</em>大</div></div>
+<p class="sample zh"><em>长</em>大以后，我想去<em>长</em>江。</p>
+<div class="foot zh"><b>通用规范汉字表 {tgscc}</b><b>Big5 {big5}</b>
+<b>常用漢字表 {joyo}</b><b>SIL OFL 1.1</b></div>
+"""
+
+
 @dataclass(frozen=True)
 class Page:
     """One image: the font it shows and the page that shows it."""
@@ -154,6 +185,7 @@ class Page:
 PAGES = (
     Page("explain_serif", "Mengshen-Serif.ttf", NOTEBOOK_CSS, NOTEBOOK_BODY),
     Page("explain_handwritten", "Mengshen-Handwritten.ttf", PASTEL_CSS, PASTEL_BODY),
+    Page("explain_sans", "Mengshen-Sans.ttf", SIGN_CSS, SIGN_BODY),
 )
 
 

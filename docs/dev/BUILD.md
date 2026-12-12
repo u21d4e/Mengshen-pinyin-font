@@ -173,7 +173,7 @@ scripts/check-lint.sh --fix    # apply the safe fixes and format
 
 ## README images
 
-The two introduction images in the README (`imgs/explain_serif.png` and `imgs/explain_handwritten.png`) are drawn from the built fonts. Build both fonts, then run:
+The three introduction images in the README (`imgs/explain_serif.png`, `imgs/explain_handwritten.png` and `imgs/explain_sans.png`) are drawn from the built fonts. Build the fonts, then run:
 
 ```bash
 python tools/make_intro_images.py
